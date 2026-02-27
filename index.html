@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>short polling</h1>
+    <div id="short-polled-data"></div>
+    <script>
+      async function getData() {
+        try {
+          //calling getData API
+          // if we use await in a fn tat fn must be an async fn
+          const response = await fetch("/getData");
+          const deSerialisedData = await response.json(); // deserialising serialised data tat came through API
+          document.getElementById("short-polled-data").innerHTML =
+            deSerialisedData.data;
+        } catch (e) {
+          console.log(e);
+        }
+      }
+
+      let pollingInterval;
+
+      //now for every seconds client requests server for any updated data
+      function shortPolling() {
+        pollingInterval = setInterval(() => {
+          getData();
+        }, 5000);
+      }
+
+      shortPolling();
+
+      //clear the setinterval on an userACTION , or required conditions to avoid unnecessary polling
+      clearInterval(pollingInterval);
+    </script>
+  </body>
+</html>
